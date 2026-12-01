@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
+<style>
+:root{--bg:#F6F3F8;--card:#fff;--ink:#2A2233;--mut:#6F657A;--line:#E4DDEA;--plum:#3B2F4A;--rose:#B5547A;--sage:#5E9C8F;--amber:#D9902F;--red:#C2384A;--soft:#F6E8EE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17131C;--card:#221C2A;--ink:#EFE9F4;--mut:#A99FB5;--line:#352C40;--plum:#CBB8E0;--rose:#E58BB0;--sage:#7FC2B4;--amber:#E8B15C;--red:#F0707F;--soft:#33242E;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17131C;--card:#221C2A;--ink:#EFE9F4;--mut:#A99FB5;--line:#352C40;--plum:#CBB8E0;--rose:#E58BB0;--sage:#7FC2B4;--amber:#E8B15C;--red:#F0707F;--soft:#33242E;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px 14px 40px}
+main{max-width:980px;margin:0 auto}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font-size:28px;font-weight:800;color:var(--plum);line-height:1.1}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.days{text-align:right}.days .big{font-size:44px;font-weight:800;color:var(--rose);line-height:1}.days small{display:block;color:var(--mut);font-size:12px}
+button,a.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+button:focus-visible,a.btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.alert{padding:12px 14px;border-radius:10px;font-weight:600;margin-bottom:14px;background:var(--soft);color:var(--plum);border-left:5px solid var(--sage)}
+.alert.warn{border-color:var(--amber)}.alert.bad{border-color:var(--red);color:var(--red)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font-size:16px;color:var(--plum);margin-bottom:10px}
+.k{color:var(--mut);font-size:12.5px}.v{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;margin-top:2px}
+.neg{color:var(--red)}
+.bar{margin:9px 0}.bar div.t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bar .tr{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.bar .fl{height:100%;background:var(--rose);border-radius:5px}
+.donut{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.donut svg{width:150px;height:150px;flex:none}
+.leg{font-size:12.5px;flex:1;min-width:150px}.leg div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.split{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:8px 0}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--soft);padding:6px 10px;border-radius:8px;font-size:13px}
+.msg{padding:14px;border:1px dashed var(--line);border-radius:10px;color:var(--mut);margin-bottom:12px}
+@media(prefers-reduced-motion:no-preference){.fl{transition:width .5s}}
+#tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}#tabs button,.fl2 button{border-radius:99px;white-space:nowrap}button[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:6px 0}.pill{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}.pill.ok{color:var(--sage);border-color:var(--sage)}.pill.wa{color:var(--amber);border-color:var(--amber)}.pill.bd{color:var(--red);border-color:var(--red)}h3{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--plum);margin:16px 0 4px}#q{width:100%;margin:10px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}[hidden]{display:none!important}.fl2{margin-bottom:6px}
+</style></head><body><main>
+<header><div><h1 id="ttl">Wedding Dashboard</h1><div class="sub" id="upd">Memuat data dari Google Sheets...</div></div>
+<div class="days"><div class="big" id="days">-</div><small>hari menuju hari-H</small></div></header>
+<div style="display:flex;gap:8px;margin-bottom:14px"><button id="rf" type="button">Muat ulang</button><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/105-TfBUyvdpB9vEvuoyBYGDvrgqdr8KyIt9weD5TunI/edit">Buka spreadsheet</a></div>
+<nav id="tabs"><button type="button" data-t="rs" aria-pressed="true">Ringkasan</button><button type="button" data-t="ck" aria-pressed="false">Checklist</button><button type="button" data-t="tm" aria-pressed="false">Tamu</button><button type="button" data-t="jb" aria-pressed="false">Jadwal bayar</button></nav><div id="msg"></div><div id="app"></div><div id="v2" hidden></div></main>
+<script>
+const SID="105-TfBUyvdpB9vEvuoyBYGDvrgqdr8KyIt9weD5TunI";
+const S={},T={};let mcp=null,subs=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function num(s){s=String(s??"").trim();if(!s||s==="-")return 0;const neg=/^\(.*\)$/.test(s)||/^-\d/.test(s);
+ if(s.includes("%"))return(parseFloat(s.replace(/[^\d,]/g,"").replace(",","."))||0)/100*(neg?-1:1);
+ const n=parseFloat(s.replace(/[^\d,]/g,"").replace(/\./g,"").replace(",","."))||0;return neg?-n:n}
+const rp=n=>(n<0?"-":"")+"Rp "+Math.abs(Math.round(n)).toLocaleString("id-ID");
+const pc=n=>Math.round(n*100)+"%";
+const cell=(k,i,j=1)=>(S[k]&&S[k][i]&&S[k][i][j])||"";
+const ERR={fetch:"Data belum bisa dimuat. Pastikan Google Sheet dibagikan ke Siapa saja yang memiliki link (Viewer), lalu muat ulang."};
+function fail(e){const c=e&&e.code;document.getElementById("msg").innerHTML='<div class="msg">'+esc(ERR[c]||"Data belum bisa dimuat ("+(c||"error")+"). Coba muat ulang.")+"</div>"}
+function bar(l,v){return '<div class="bar"><div class="t"><span>'+esc(l)+"</span><b>"+pc(v)+'</b></div><div class="tr"><div class="fl" style="width:'+Math.max(0,Math.min(100,v*100))+'%"></div></div></div>'}
+const PAL=["#B5547A","#3B2F4A","#E8A0BF","#7C6A9C","#F2C879","#5E9C8F","#D96C6C","#8FB8DE","#A3C585","#C9A0DC","#F4A261"];
+function donut(rows){const tot=rows.reduce((a,r)=>a+r.v,0);if(!tot)return '<div class="msg">Belum ada angka anggaran per kategori.</div>';
+ let off=0,seg="";const C=2*Math.PI*54;rows.forEach((r,i)=>{if(r.v<=0)return;const len=r.v/tot*C;seg+='<circle cx="75" cy="75" r="54" fill="none" stroke="'+PAL[i%PAL.length]+'" stroke-width="22" stroke-dasharray="'+len+" "+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 75 75)"/>';off+=len});
+ return '<div class="donut"><svg viewBox="0 0 150 150" role="img" aria-label="Komposisi anggaran">'+seg+'</svg><div class="leg">'+rows.filter(r=>r.v>0).map(r=>'<div><span><i style="background:'+PAL[rows.indexOf(r)%PAL.length]+'"></i>'+esc(r.n)+"</span><b>"+pc(r.v/tot)+"</b></div>").join("")+"</div></div>"}
+function render(){
+ const D=S.d||[],n=i=>num((D[i]||[])[1]);const title=cell("top",0,0);
+ document.getElementById("ttl").textContent=(title.split("|")[1]||"").trim()||"Wedding Dashboard";
+ const dd=cell("top",4,0);document.getElementById("days").textContent=dd||"-";
+ const late=num(cell("jad",4)),near=cell("jad",5),due30=num(cell("jad",3));
+ let al,cls="";if(late>0){al=late+" tagihan vendor terlambat. Cek sheet Jadwal Bayar.";cls=" bad"}else if(near&&near!=="-"){al="Tagihan terdekat jatuh tempo "+near+". Total 30 hari ke depan: "+rp(due30);cls=" warn"}else al="Belum ada jadwal tagihan vendor.";
+ const saldo=n(31),sisaA=n(6),akhir=num(cell("amp",8));
+ const cats=(S.cat||[]).map(r=>({n:r[0],v:num(r[1])}));
+ const pria=num(cell("bag",0,1)),wan=num(cell("bag",1,1)),bel=num(cell("bag",2,1)),tb=pria+wan+bel;
+ const kp=(l,v,neg)=>'<div class="card"><div class="k">'+esc(l)+'</div><div class="v'+(neg&&v<0?" neg":"")+'">'+esc(rp(v))+"</div></div>";
+ document.getElementById("app").innerHTML=
+ '<div class="alert'+cls+'">'+esc(al)+"</div>"+
+ '<div class="grid">'+kp("Total anggaran",n(0))+kp("Perkiraan pengeluaran",n(5))+kp("Sisa anggaran",sisaA,1)+kp("Saldo tabungan",saldo,1)+kp("Sisa tagihan vendor",n(4))+kp("Selisih akhir + amplop",akhir,1)+"</div>"+
+ '<div class="grid"><div class="card"><h2>Progres</h2>'+bar("Anggaran terpakai",n(7))+bar("Pembayaran vendor",n(23))+bar("Checklist selesai",n(19))+bar("RSVP sudah respon",n(24))+bar("Seserahan dibeli",n(26))+bar("Target tabungan",n(29))+"</div>"+
+ '<div class="card"><h2>Komposisi anggaran</h2>'+donut(cats)+"</div></div>"+
+ '<div class="grid"><div class="card"><h2>Beban dua keluarga</h2>'+(tb?'<div class="split"><div style="width:'+pria/tb*100+'%;background:var(--plum)"></div><div style="width:'+wan/tb*100+'%;background:var(--rose)"></div><div style="width:'+bel/tb*100+'%;background:var(--line)"></div></div><div class="chips"><span class="chip">Pria '+esc(rp(pria))+'</span><span class="chip">Wanita '+esc(rp(wan))+'</span><span class="chip">Belum ditentukan '+esc(rp(bel))+"</span></div>":'<div class="k">Isi kolom Ditanggung Oleh di sheet Budget.</div>')+"</div>"+
+ '<div class="card"><h2>Tamu dan tugas</h2><div class="chips"><span class="chip">Diundang '+n(10)+'</span><span class="chip">Hadir '+n(12)+'</span><span class="chip">Tidak hadir '+n(13)+'</span><span class="chip">Belum konfirmasi '+n(14)+'</span><span class="chip">Tugas selesai '+n(16)+"/"+n(15)+"</span></div></div></div>";
+ const ts=Object.values(T).filter(Boolean);document.getElementById("upd").textContent=ts.length?"Diperbarui "+new Date(Math.max(...ts)).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"Data dari Google Sheets";
+}
+function csv(t){const o=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=h}else if(h==='"')q=true;else if(h===","){r.push(c);c=""}else if(h==="\n"){r.push(c);o.push(r);r=[];c=""}else if(h!=="\r")c+=h}if(c||r.length){r.push(c);o.push(r)}return o}
+const SH={d:["Data","A4:B35"],top:["Dashboard","A1:A5"],cat:["Data","G4:I14"],jad:["Jadwal Bayar","A4:B11"],bag:["Bagi Biaya","A5:E8"],amp:["Amplop","A4:B13"],ck:["Checklist","A6:I60"],tm:["Tamu","A6:I205"],jb:["Jadwal Bayar","A14:G74"]};
+async function load(){document.getElementById("msg").innerHTML="";try{await Promise.all(Object.keys(SH).map(async k=>{const[s,r]=SH[k];const res=await fetch("https://docs.google.com/spreadsheets/d/"+SID+"/gviz/tq?tqx=out:csv&headers=0&sheet="+encodeURIComponent(s)+"&range="+r);if(!res.ok)throw new Error(res.status);S[k]=csv(await res.text());T[k]=Date.now()}));render()}catch(e){fail({code:"fetch"})}}
+let tab="rs";const FL={ck:"Semua",tm:"Semua"};let Q="";
+const rows=k=>S[k]||[];
+const pcl=s=>/^(Selesai|Lunas|Hadir|Aman)$/.test(s)?"ok":/^(Proses|Segera|30 hari ke depan|Isi tanggal)$/.test(s)?"wa":/^(Terlambat|Tidak hadir)$/.test(s)?"bd":"";
+const pill=s=>s?'<span class="pill '+pcl(s)+'">'+esc(s)+"</span>":"";
+const chips=(k,o)=>'<div class="chips fl2">'+o.map(x=>'<button type="button" data-f="'+esc(x[0])+'" aria-pressed="'+(FL[k]===x[0])+'">'+esc(x[0])+" "+x[1]+"</button>").join("")+"</div>";
+function vCk(){const all=rows("ck").filter(r=>r[2]),f=FL.ck,c=s=>all.filter(r=>(r[6]||"Belum")===s).length;
+ let h=chips("ck",[["Semua",all.length],["Belum",c("Belum")],["Proses",c("Proses")],["Selesai",c("Selesai")]]),last="";
+ all.filter(r=>f==="Semua"||(r[6]||"Belum")===f).forEach(r=>{if(r[1]!==last){last=r[1];h+="<h3>"+esc(r[1])+"</h3>"}
+  h+='<div class="row"><div><b>'+esc(r[2])+'</b><div class="k">'+esc([r[3],r[4],r[5]].filter(Boolean).join(", "))+"</div></div>"+pill(r[6]||"Belum")+"</div>"});
+ return all.length?h:'<div class="msg">Belum ada tugas di sheet Checklist.</div>'}
+function tmList(){const f=FL.tm,q=Q.toLowerCase();return rows("tm").filter(r=>r[1]&&(f==="Semua"||(r[7]||"Belum")===f)&&(!q||r[1].toLowerCase().includes(q))).map(r=>'<div class="row"><div><b>'+esc(r[1])+'</b><div class="k">'+esc([r[2],r[3],r[4]?r[4]+" orang":""].filter(Boolean).join(", "))+"</div></div>"+pill(r[7]||"Belum")+"</div>").join("")||'<div class="msg">Tidak ada tamu yang cocok.</div>'}
+function vTm(){const all=rows("tm").filter(r=>r[1]),c=s=>all.filter(r=>(r[7]||"Belum")===s).length;
+ return chips("tm",[["Semua",all.length],["Hadir",c("Hadir")],["Tidak hadir",c("Tidak hadir")],["Belum",c("Belum")]])+'<input id="q" type="search" placeholder="Cari nama tamu" aria-label="Cari nama tamu" value="'+esc(Q)+'"><div id="tml">'+tmList()+"</div>"}
+function vJb(){const all=rows("jb").filter(r=>num(r[3])>0),key=r=>r[4]==="Lunas"?1e9:(r[5]===""||r[5]==null?1e8:num(r[5]));all.sort((a,b)=>key(a)-key(b));
+ return all.map(r=>'<div class="row"><div><b>'+esc(r[0])+'</b><div class="k">'+esc([r[1],r[2]?"jatuh tempo "+r[2]:"",r[4]!=="Lunas"&&r[5]!==""&&r[5]!=null?num(r[5])+" hari lagi":""].filter(Boolean).join(", "))+'</div></div><div style="text-align:right"><b>'+esc(rp(num(r[3])))+"</b><br>"+pill(r[6])+"</div></div>").join("")||'<div class="msg">Belum ada jadwal pembayaran. Isi Harga, DP, dan Tgl Pelunasan di sheet Vendor.</div>'}
+function extra(){const a=document.getElementById("app"),v=document.getElementById("v2");a.hidden=tab!=="rs";v.hidden=tab==="rs";
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===tab)));
+ if(tab!=="rs")v.innerHTML=tab==="ck"?vCk():tab==="tm"?vTm():vJb()}
+const _r=render;render=function(){_r();extra()};
+document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;extra()}};
+const V2=document.getElementById("v2");
+V2.addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b){FL[tab]=b.dataset.f;extra()}});
+V2.addEventListener("input",e=>{if(e.target.id==="q"){Q=e.target.value;document.getElementById("tml").innerHTML=tmList()}});
+load();setInterval(load,60000);document.getElementById("rf").onclick=load;
+</script></body></html>
